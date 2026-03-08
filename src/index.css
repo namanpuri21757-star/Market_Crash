@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Bebas+Neue&display=swap');
+
+@theme {
+  --font-mono: "VT323", monospace;
+  --font-display: "Bebas Neue", sans-serif;
+}
+
+:root {
+  --bg-color: #1a0f00;
+  --amber: #ffaa00;
+  --neon-green: #39ff14;
+  --neon-red: #ff2244;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Scanline effect */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Noise texture */
+.noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Ffilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.trading-card {
+  border: 4px solid var(--amber);
+  background: rgba(26, 15, 0, 0.8);
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+}
+
+.trading-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.6);
+}
+
+.ticker-tape {
+  background: #000;
+  border-bottom: 2px solid var(--amber);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.ticker-content {
+  display: inline-block;
+  animation: ticker 20s linear infinite;
+}
+
+@keyframes flash {
+  0%, 100% { border-color: var(--amber); }
+  50% { border-color: #fff; box-shadow: 0 0 20px #fff; }
+}
+
+.flash-active {
+  animation: flash 0.5s infinite;
+}
+
+button {
+  cursor: pointer;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  letter-spacing: 1px;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
